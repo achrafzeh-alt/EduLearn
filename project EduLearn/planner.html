@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - AI Study Planner</title>
+
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=2">
+
+    <style>
+        /* Specific Styles for Planner */
+        .planner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .planner-controls {
+            display: flex;
+            gap: 1rem;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            align-items: flex-end;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .control-group label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .control-group select,
+        .control-group input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            outline: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .control-group select:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .kanban-column {
+            background: rgba(15, 17, 26, 0.4);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .column-header {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-card {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: grab;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .task-tag {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .tag-math {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .tag-pc {
+            background: rgba(139, 92, 246, 0.15);
+            color: #8b5cf6;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .task-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .planner-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .planner-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="ph-fill ph-rocket-launch brand-icon"></i>
+            <span>EduLearn</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="ph ph-squares-four"></i> Dashboard</a></li>
+            <li><a href="planner.html" class="active"><i class="ph ph-brain"></i> AI Planner</a></li>
+            <li><a href="resources.html"><i class="ph ph-books"></i> Ressources</a></li>
+            <li><a href="quizzes.html"><i class="ph ph-lightning"></i> Quiz</a></li>
+            <li><a href="tools.html"><i class="ph ph-timer"></i> Outils</a></li>
+        </ul>
+        <div class="user-profile">
+            <button id="theme-toggle" class="theme-toggle-btn" title="Changer le thème">
+                <i class="ph-fill ph-sun"></i>
+            </button>
+            <div class="user-info">
+                <span class="exam-branch">Bac SM - 2026</span>
+                <span class="user-name">Abdo G.</span>
+            </div>
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Abdo" alt="Avatar" class="avatar">
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="planner-header">
+            <div>
+                <h1>Planneur IA Stratégique</h1>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 1.1rem;">Programme généré
+                    dynamiquement basé sur tes performances et les coefficients du Bac SM.</p>
+            </div>
+            <button class="btn btn-primary"
+                style="background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary)); border-color: transparent;">
+                <i class="ph ph-magic-wand"></i> Régénérer le Plan
+            </button>
+        </div>
+
+        <!-- Planning Controls -->
+        <div class="planner-controls">
+            <div class="control-group">
+                <label>Branche Actuelle</label>
+                <select>
+                    <option selected>Sciences Maths (A/B)</option>
+                    <option>Sciences Physiques</option>
+                    <option>SVT</option>
+                    <option>Économie</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Matières Stratégiques (Focus ++)</label>
+                <select>
+                    <option>Mathématiques</option>
+                    <option selected>Physique-Chimie</option>
+                    <option>Philosophie</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Rythme Quotidien</label>
+                <select>
+                    <option>2 Heures / Jour (Régulier)</option>
+                    <option selected>4 Heures / Jour (Intensif)</option>
+                    <option>6+ Heures / Jour (Sprint Final)</option>
+                </select>
+            </div>
+            <div class="control-group" style="flex: 0.5;">
+                <button class="btn btn-primary" style="width: 100%; justify-content: center; height: 100%;">
+                    Appliquer les filtres
+                </button>
+            </div>
+        </div>
+
+        <!-- Kanban Board Planner -->
+        <div class="kanban-board">
+
+            <!-- Column Aujourd'hui -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <span>Aujourd'hui</span>
+                    <span class="badge badge-urgent">3 Tâches</span>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-tag tag-math">Maths (Coef 9)</span>
+                    <h4>Leçon : Nombres Complexes</h4>
+                    <p>Révision de la forme algébrique et trigonométrique. Priorité haute selon l'IA.</p>
+                    <div class="task-footer">
+                        <span><i class="ph ph-clock"></i> 45 min</span>
+                        <span>Progression: 1/3</span>
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-tag tag-pc">Physique-Chimie (Coef 7)</span>
+                    <h4>Exercices : Suivi temporel</h4>
+                    <p>Série de 5 exercices d'application directe + 1 problème de synthèse complexe.</p>
+                    <div class="task-footer">
+                        <span><i class="ph ph-clock"></i> 90 min</span>
+                        <span>Progression: 0/6</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column Demain -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <span>Demain</span>
+                    <span class="badge"
+                        style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">2
+                        Tâches</span>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-tag tag-math">Maths</span>
+                    <h4>Quiz : Nombres Complexes</h4>
+                    <p>Validation des acquis de la veille avant de passer à l'étude des fonctions.</p>
+                    <div class="task-footer">
+                        <span><i class="ph ph-clock"></i> 30 min</span>
+                        <span>Quiz Interactif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column Cette Semaine -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <span>À venir (Cette semaine)</span>
+                </div>
+
+                <div class="task-card" style="opacity: 0.7;">
+                    <span class="task-tag tag-pc">Chimie</span>
+                    <h4>Leçon : Transformations Nucléaires</h4>
+                    <p>Début du nouveau chapitre prescrit selon le bulletin officiel du Bac SM.</p>
+                    <div class="task-footer">
+                        <span><i class="ph ph-clock"></i> 60 min</span>
+                        <span>Leçon PDF</span>
+                    </div>
+                </div>
+
+                <div class="task-card" style="opacity: 0.7;">
+                    <span class="task-tag"
+                        style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3);">Anglais</span>
+                    <h4>Writing Task Practice</h4>
+                    <p>Sujet format Bac : Argumentative paragraph sur le thème du 'Brain Drain'.</p>
+                    <div class="task-footer">
+                        <span><i class="ph ph-clock"></i> 45 min</span>
+                        <span>Entraînement</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

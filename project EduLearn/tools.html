@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Outils d'Étude</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/style.css?v=2">
+
+    <style>
+        .tools-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Pomodoro Timer specific */
+        .pomodoro-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 255, 255, 0.05);
+            border-top-color: var(--accent-primary);
+            border-right-color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 2rem 0;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);
+            position: relative;
+        }
+
+        .pomodoro-controls {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pomo-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pomo-btn.play {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px var(--accent-glow);
+            color: white;
+        }
+
+        .pomo-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .pomo-tabs {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+        }
+
+        .pomo-tab {
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .pomo-tab.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        /* Flashcards specific */
+        .flashcard-stage {
+            perspective: 1000px;
+            width: 100%;
+            height: 300px;
+            margin: 2rem 0;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .fc-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .fc-front {
+            background: linear-gradient(135deg, rgba(25, 28, 41, 0.8), rgba(25, 28, 41, 0.4));
+        }
+
+        .fc-back {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+            transform: rotateY(180deg);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .fc-deck {
+            font-size: 0.85rem;
+            color: var(--accent-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: absolute;
+            top: 1.5rem;
+        }
+
+        .fc-content {
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            line-height: 1.4;
+        }
+
+        .fc-back .fc-content {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .fc-hint {
+            position: absolute;
+            bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .tools-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="ph-fill ph-rocket-launch brand-icon"></i>
+            <span>EduLearn</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="ph ph-squares-four"></i> Dashboard</a></li>
+            <li><a href="planner.html"><i class="ph ph-brain"></i> AI Planner</a></li>
+            <li><a href="resources.html"><i class="ph ph-books"></i> Ressources</a></li>
+            <li><a href="quizzes.html"><i class="ph ph-lightning"></i> Quiz</a></li>
+            <li><a href="tools.html" class="active"><i class="ph ph-timer"></i> Outils</a></li>
+        </ul>
+        <div class="user-profile">
+            <button id="theme-toggle" class="theme-toggle-btn" title="Changer le thème">
+                <i class="ph-fill ph-sun"></i>
+            </button>
+            <div class="user-info">
+                <span class="exam-branch">Bac SM - 2026</span>
+                <span class="user-name">Abdo G.</span>
+            </div>
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Abdo" alt="Avatar" class="avatar">
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div style="margin-bottom: 2.5rem; text-align: center;">
+            <h1>Boîte à Outils Turbo</h1>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 1.1rem;">Optimise ta concentration et
+                ta mémorisation active avec ces outils scientifiquement prouvés.</p>
+        </div>
+
+        <div class="tools-layout">
+            <!-- Pomodoro Timer -->
+            <div class="tool-card">
+                <i class="ph-fill ph-timer"
+                    style="font-size: 2.5rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                <h2>Pomodoro Focus</h2>
+
+                <div class="pomo-tabs" style="margin-top: 2rem;">
+                    <div class="pomo-tab active">Pomodoro (25m)</div>
+                    <div class="pomo-tab">Short Break (5m)</div>
+                    <div class="pomo-tab">Long Break (15m)</div>
+                </div>
+
+                <div class="pomodoro-circle">
+                    25:00
+                </div>
+
+                <div class="pomodoro-controls">
+                    <button class="pomo-btn"><i class="ph ph-speaker-high"></i></button>
+                    <button class="pomo-btn play"><i class="ph ph-play"></i></button>
+                    <button class="pomo-btn"><i class="ph ph-arrow-counter-clockwise"></i></button>
+                </div>
+
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Mode focus enclenché. Toutes les
+                    notifications sont silencieuses.</p>
+            </div>
+
+            <!-- Flashcards -->
+            <div class="tool-card">
+                <i class="ph-fill ph-cards"
+                    style="font-size: 2.5rem; color: var(--accent-secondary); margin-bottom: 1rem;"></i>
+                <h2>Flashcards : Mémorisation Active</h2>
+
+                <div class="flashcard-stage" onclick="this.querySelector('.flashcard').classList.toggle('flipped')">
+                    <div class="flashcard">
+                        <div class="fc-face fc-front">
+                            <span class="fc-deck">Science de Vie et de Terre</span>
+                            <div class="fc-content">Quelle est l'équation globale de la respiration cellulaire ?</div>
+                            <div class="fc-hint"><i class="ph ph-hand-tap"></i> Cliquez pour retourner</div>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <span class="fc-deck">Réponse</span>
+                            <div class="fc-content">C6H12O6 + 6O2 → 6CO2 + 6H2O + Énergie (38 ATP)</div>
+                            <div class="fc-hint"><i class="ph ph-check-circle" style="color: #10b981;"></i>
+                                Auto-évaluation en dessous</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; width: 100%;">
+                    <button class="btn btn-secondary"
+                        style="flex: 1; border-color: rgba(239,68,68,0.3); color: #ef4444; justify-content: center; padding: 0.5rem;">À
+                        revoir</button>
+                    <button class="btn btn-secondary"
+                        style="flex: 1; border-color: rgba(245,158,11,0.3); color: #f59e0b; justify-content: center; padding: 0.5rem;">Moyen</button>
+                    <button class="btn btn-secondary"
+                        style="flex: 1; border-color: rgba(16,185,129,0.3); color: #10b981; justify-content: center; padding: 0.5rem;">Acquis</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

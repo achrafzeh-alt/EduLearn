@@ -142,7 +142,11 @@ const dict = [
     { fr: "Heures", en: "Hours" },
     { fr: "Quiz", en: "Quiz" },
     { fr: "Nom", en: "Name" },
-    { fr: "SVT", en: "Life Sciences" }
+    { fr: "SVT", en: "Life Sciences" },
+    { fr: "Cours et Exercices", en: "Lessons and Exercises" },
+    { fr: "Entrainement", en: "Training" },
+    { fr: "Besoin d'aide ?", en: "Need help?" },
+    { fr: "Contacter Nous", en: "Contact Us" }
 ];
 
 function initLangToggle() {

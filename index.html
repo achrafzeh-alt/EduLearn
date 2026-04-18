@@ -77,6 +77,26 @@
 
         <!-- Content Grid -->
         <section class="dashboard-grid" style="grid-template-columns: 1fr;">
+            
+            <!-- Slideshow -->
+            <div class="slideshow-wrapper" style="margin-top: 1rem;">
+                <input type="radio" name="slide" id="slide1" checked>
+                <input type="radio" name="slide" id="slide2">
+                <input type="radio" name="slide" id="slide3">
+
+                <div class="slides glass-panel">
+                    <img class="slide slide-1" src="assets/slide1.png" alt="Screenshot 1">
+                    <img class="slide slide-2" src="assets/slide2.png" alt="Screenshot 2">
+                    <img class="slide slide-3" src="assets/slide3.png" alt="Screenshot 3">
+                </div>
+
+                <div class="slideshow-pagination">
+                    <label for="slide1" class="dot"></label>
+                    <label for="slide2" class="dot"></label>
+                    <label for="slide3" class="dot"></label>
+                </div>
+            </div>
+
             <!-- About Us Widget -->
             <div id="about" class="widget glass-panel">
                 <div class="widget-header">

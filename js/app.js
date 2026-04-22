@@ -146,7 +146,28 @@ const dict = [
     { fr: "Cours et Exercices", en: "Lessons and Exercises" },
     { fr: "Entrainement", en: "Training" },
     { fr: "Besoin d'aide ?", en: "Need help?" },
-    { fr: "Contacter Nous", en: "Contact Us" }
+    { fr: "Contacter Nous", en: "Contact Us" },
+    { fr: "Bon retour ! 👋", en: "Welcome back ! 👋" },
+    { fr: "Connecte-toi pour continuer ta préparation au Bac.", en: "Log in to continue your Baccalaureate preparation." },
+    { fr: "Adresse Email", en: "Email Address" },
+    { fr: "exemple@email.com", en: "example@email.com" },
+    { fr: "Mot de passe", en: "Password" },
+    { fr: "Se souvenir de moi", en: "Remember me" },
+    { fr: "Mot de passe oublié ?", en: "Forgot password?" },
+    { fr: "Se connecter", en: "Log in" },
+    { fr: "Pas encore de compte ?", en: "Don't have an account yet?" },
+    { fr: "S'inscrire", en: "Sign up" },
+    { fr: "La plateforme ultime pour préparer et réussir ton Baccalauréat avec excellence.", en: "The ultimate platform to prepare and succeed in your Baccalaureate with excellence." },
+    { fr: "Tous droits réservés.", en: "All rights reserved." },
+    { fr: "Rejoindre EduLearn 🚀", en: "Join EduLearn 🚀" },
+    { fr: "Crée ton compte et commence ta préparation dès aujourd'hui.", en: "Create your account and start your preparation today." },
+    { fr: "Prénom", en: "First Name" },
+    { fr: "Filière", en: "Branch" },
+    { fr: "Sélectionne ta filière", en: "Select your branch" },
+    { fr: "Sciences Mathématiques (SM)", en: "Mathematical Sciences (SM)" },
+    { fr: "Sciences Physiques (PC)", en: "Physical Sciences (PC)" },
+    { fr: "Sciences de la Vie et de la Terre (SVT)", en: "Life and Earth Sciences (SVT)" },
+    { fr: "Tu as déjà un compte ?", en: "Already have an account?" }
 ];
 
 function initLangToggle() {
